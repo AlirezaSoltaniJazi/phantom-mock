@@ -30,11 +30,13 @@ Currently four match types exist: `exact`, `contains`, `regex`, `template` (the 
 The DevTools panel uses a simple tab-based layout in `src/devtools/panel.tsx`. To add a new tab (e.g., "Analytics"):
 
 1. Create a new React component in `src/devtools/components/YourTab.tsx` — follow the pattern from `HitLog.tsx` (simplest) or `Settings.tsx` (more complex)
-2. Import and add the tab in `src/devtools/panel.tsx`:
-   - Add the tab name to the tab list
-   - Add a conditional render block (`activeTab === 'your-tab' && <YourTab ... />`)
-3. If the tab needs background state: use the existing `useAppState()` hook from `src/devtools/state-hook.ts`
-4. If the tab needs new message types: add them in `src/shared/constants.ts` (`MESSAGE_TYPES`) and `src/shared/messages.ts` (`RuntimeMessage` union), then handle them in `src/background/service-worker.ts`
+2. Register the tab in `src/shared/panel-tabs.ts`:
+   - Add its key to the `PanelTabKey` union
+   - Add a `PANEL_TABS` entry (label, one-line summary, guide bullets, search keywords). The nav, the Guide tab and Search all read this registry, so the new tab shows up in all three
+   - Optionally add `FEATURES` entries so Search can find the tab's specific capabilities
+3. Render it in `src/devtools/panel.tsx` with a conditional block (`tab === 'your-tab' ? <YourTab ... /> : null`)
+4. If the tab needs background state: use the existing `useAppState()` hook from `src/devtools/state-hook.ts`
+5. If the tab needs new message types: add them in `src/shared/constants.ts` (`MESSAGE_TYPES`) and `src/shared/messages.ts` (`RuntimeMessage` union), then handle them in `src/background/service-worker.ts`
 
 ## Add a new message type
 
