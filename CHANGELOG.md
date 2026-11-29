@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-11-29
+
 ### Added
 
 - While Phantom Mock is turned off, a banner at the top of every tab says so,
@@ -265,7 +267,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial project setup.
 
-[Unreleased]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.1.3...v1.2.0
 [1.1.3]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.1.1...v1.1.2
