@@ -162,7 +162,7 @@ export function Capture({
         </button>
         <button
           type="button"
-          className={`pm-btn secondary ${panel === 'filters' ? 'is-active' : ''}`}
+          className={`pm-btn secondary pm-panel-toggle ${panel === 'filters' ? 'is-active' : ''}`}
           onClick={() => togglePanel('filters')}
           aria-expanded={panel === 'filters'}
         >
@@ -170,7 +170,7 @@ export function Capture({
         </button>
         <button
           type="button"
-          className={`pm-btn secondary ${panel === 'export' ? 'is-active' : ''}`}
+          className={`pm-btn secondary pm-panel-toggle ${panel === 'export' ? 'is-active' : ''}`}
           onClick={() => togglePanel('export')}
           aria-expanded={panel === 'export'}
         >

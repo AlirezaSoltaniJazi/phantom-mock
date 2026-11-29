@@ -72,6 +72,12 @@ window.addEventListener('message', (event: MessageEvent) => {
   if (event.source !== window) return;
   const data = event.data as { source?: string; type?: string; payload?: unknown };
   if (!data || data.source !== PAGE_MESSAGE_SOURCE) return;
+  if (data.type === PAGE_MESSAGE_TYPES.REQUEST_RULES) {
+    // Re-post what the page already had access to; if the first pull hasn't
+    // landed yet, it will post when it does.
+    if (latestState) postRulesToPage(latestState);
+    return;
+  }
   if (data.type === PAGE_MESSAGE_TYPES.HIT) {
     // The page can post HITs too — only accept well-formed ones for rules we
     // actually handed to this page.

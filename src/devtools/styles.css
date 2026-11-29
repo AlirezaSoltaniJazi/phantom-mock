@@ -399,6 +399,19 @@ html,
   color: var(--fg);
 }
 
+.pm-off-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--warning);
+  background: color-mix(in srgb, var(--warning) 14%, var(--bg));
+  color: var(--fg);
+  font-size: 13px;
+}
+
 .pm-notice code {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -1044,7 +1057,11 @@ button.pm-json-clickable {
 
 /* ── Capture: filters + export panels ─────────────────────────────────────── */
 
-.pm-btn.secondary.is-active {
+/* Filters ▾ / Export ▾ open a panel, so "on" is an outline, not a fill. Scoped
+   to these toggles: a bare .pm-btn.secondary.is-active override turned every
+   selected option button (Rule kind, Edit/Tree, Font size) purple-on-purple. */
+.pm-btn.secondary.pm-panel-toggle.is-active {
+  background: transparent;
   border-color: var(--accent);
   color: var(--accent);
 }

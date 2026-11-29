@@ -166,6 +166,23 @@ function App(): JSX.Element {
           Phantom Mock {state.masterEnabled ? 'enabled' : 'disabled'}
         </label>
       </div>
+      {state.masterEnabled ? null : (
+        // Rules silently do nothing while the master switch is off, which reads
+        // like a bug, so say so on every tab, above the scrolling content.
+        <div className="pm-off-banner" role="status">
+          <span>
+            <strong>Phantom Mock is off.</strong> No rules are applied, so requests reach the real
+            server.
+          </span>
+          <button
+            type="button"
+            className="pm-btn"
+            onClick={() => void mutate({ kind: 'setMasterEnabled', enabled: true })}
+          >
+            Turn on
+          </button>
+        </div>
+      )}
       <div className="pm-content">
         {tab === 'rules' ? <RulesTable state={state} onEdit={startEdit} mutate={mutate} /> : null}
         {tab === 'groups' ? (
