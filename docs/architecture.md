@@ -85,20 +85,20 @@ Content scripts may only send `GET_STATE` (answered with the trimmed `contentScr
 
 ## Key directories
 
-| Directory                  | Purpose                                                                                                                     |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `src/background/`          | Service worker — state management, DNR sync, hit logging                                                                    |
-| `src/content/`             | Isolated-world content script — message bridge, toast UI                                                                    |
-| `src/injected/`            | MAIN-world page injection — fetch/XHR patching                                                                              |
-| `src/devtools/`            | DevTools panel React app — rule editing, hit log, capture                                                                   |
-| `src/devtools/components/` | UI components — RuleEditor, RulesTable, GroupsTable, Storage/Cookies tabs & editors, HitLog, DnrDebug, Settings, JSON views |
-| `src/devtools/capture/`    | Network capture tab — recording, filtering, HAR import, export, promote-to-rule                                             |
-| `src/popup/`               | Browser-action popup — master toggle, domain-grouped rule counts                                                            |
-| `src/shared/`              | Cross-context types, messages, matcher, constants, preferences                                                              |
-| `src/utils/`               | Pure utilities — ID generation, string hashing                                                                              |
-| `tests/`                   | Vitest test files mirroring `src/` structure                                                                                |
-| `public/`                  | Static assets — extension icons (16/32/48/128px)                                                                            |
-| `store-assets/`            | Chrome Web Store listing screenshots and assets                                                                             |
+| Directory                  | Purpose                                                                                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/background/`          | Service worker — state management, DNR sync, hit logging                                                                                         |
+| `src/content/`             | Isolated-world content script — message bridge, toast UI                                                                                         |
+| `src/injected/`            | MAIN-world page injection — fetch/XHR patching                                                                                                   |
+| `src/devtools/`            | DevTools panel React app — rule editing, hit log, capture                                                                                        |
+| `src/devtools/components/` | UI components — RuleEditor, RulesTable, GroupsTable, Storage/Cookies tabs & editors, HitLog, DnrDebug, Settings, SearchTab, GuideTab, JSON views |
+| `src/devtools/capture/`    | Network capture tab — recording, filtering, HAR import, export, promote-to-rule                                                                  |
+| `src/popup/`               | Browser-action popup — master toggle, domain-grouped rule counts                                                                                 |
+| `src/shared/`              | Cross-context types, messages, matcher, constants, preferences                                                                                   |
+| `src/utils/`               | Pure utilities — ID generation, string hashing                                                                                                   |
+| `tests/`                   | Vitest test files mirroring `src/` structure                                                                                                     |
+| `public/`                  | Static assets — extension icons (16/32/48/128px)                                                                                                 |
+| `store-assets/`            | Chrome Web Store listing screenshots and assets                                                                                                  |
 
 ## External dependencies
 

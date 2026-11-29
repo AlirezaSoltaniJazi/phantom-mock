@@ -29,6 +29,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Rule kind in Capture, Edit/Tree in the body editor, and Font size in
   Settings.
 
+## [1.2.0] - 2026-11-29
+
+### Added
+
+- A new **Guide** tab explains how Phantom Mock works, walks through creating
+  your first rule, describes every tab and feature, and lists what can't be
+  mocked. Each entry has an Open button that takes you there.
+- A new **Search** tab finds any tab or feature, like “delay”, “regex” or
+  “export”, and jumps straight to it. Results for a setting scroll to and
+  highlight that section. Press Ctrl/⌘ + K to open Search from any tab.
+
 ## [1.1.3] - 2026-11-29
 
 ## [1.1.2] - 2026-11-29
@@ -254,7 +265,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial project setup.
 
-[Unreleased]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.1.3...HEAD
+[Unreleased]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.1.3...v1.2.0
 [1.1.3]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/AlirezaSoltaniJazi/phantom-mock/compare/v1.1.0...v1.1.1

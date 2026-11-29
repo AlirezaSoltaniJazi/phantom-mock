@@ -25,8 +25,8 @@ src/
 ├── content/             # Content script (isolated world) — bridges page ↔ service worker
 ├── injected/            # Page-world script (MAIN) — patches fetch/XHR, matches rules
 ├── popup/               # Browser action popup — master toggle, rule counts
-├── devtools/            # DevTools panel — Rules, Groups, Editor, Storage, Storage Editor, Cookies, Cookies Editor, Hit Log, Debug, Capture, Settings tabs
-│   ├── components/      # Tab components (RuleEditor, RulesTable, GroupsTable, StorageTab, CookiesTab, HitLog, DnrDebug, Settings)
+├── devtools/            # DevTools panel — Rules, Groups, Editor, Storage, Storage Editor, Cookies, Cookies Editor, Hit Log, Debug, Capture, Settings, Search, Guide tabs
+│   ├── components/      # Tab components (RuleEditor, RulesTable, GroupsTable, StorageTab, CookiesTab, HitLog, DnrDebug, Settings, SearchTab, GuideTab)
 │   └── capture/         # Network capture + promote-to-rule workflow
 ├── shared/              # Types, messages, constants, matcher, import/export
 └── utils/               # ID generation, helpers
@@ -130,7 +130,8 @@ Never use deep relative paths (`../../`) — always use `@/` aliases.
 | `src/shared/constants.ts`                | Storage keys, message types, port names, limits                                                |
 | `src/shared/matcher.ts`                  | URL/method matching (exact, contains, regex, template)                                         |
 | `src/injected/page-mock.ts`              | Patches fetch/XHR in page world, returns mock responses                                        |
-| `src/devtools/panel.tsx`                 | Main DevTools React app with tab routing                                                       |
+| `src/devtools/panel.tsx`                 | Main DevTools React app: tab routing, Ctrl/⌘+K search shortcut                                 |
+| `src/shared/panel-tabs.ts`               | Tab + feature registry: drives the nav, the Guide tab and Search                               |
 | `src/devtools/components/RuleEditor.tsx` | Full CRUD form for rule creation/editing                                                       |
 | `manifest.json`                          | Chrome extension manifest — permissions, entry points                                          |
 | `vite.config.ts`                         | Build config — CRXJS plugin, path aliases, dev server                                          |
