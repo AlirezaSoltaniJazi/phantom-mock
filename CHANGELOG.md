@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Mock rules now match requests the page makes with a relative URL, like
+  `fetch('/api/users')`, even when the rule uses the full URL. That includes
+  rules made with Capture's “Use full URL (exact)” and regex patterns that
+  include the host. Before, those rules never fired.
+- Requests a page makes right as it loads are now mocked. Before, they could
+  reach the real server while Phantom Mock was still loading your rules.
+- Mocking a 204, 205 or 304 response no longer breaks the page's `fetch` call.
+  These statuses are returned with no body, as browsers require.
+- Mocked XHR responses now respect `responseType`, so `json`, `blob` and
+  `arraybuffer` requests get the type they asked for, not a string.
+- Selected option buttons were unreadable (purple text on purple), including
+  Rule kind in Capture, Edit/Tree in the body editor, and Font size in
+  Settings.
+
 ## [1.1.2] - 2026-11-29
 
 ## [1.1.1] - 2026-11-29

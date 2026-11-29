@@ -31,7 +31,14 @@ export const PAGE_MESSAGE_SOURCE = 'phantom-mock';
 export const PAGE_MESSAGE_TYPES = {
   RULES: 'RULES',
   HIT: 'HIT',
+  // Page world → content script: "send me the rules again". The page-world
+  // script can start after the content script's first RULES post, so it asks.
+  REQUEST_RULES: 'REQUEST_RULES',
 } as const;
+
+// How long page-load requests wait for the first rules delivery before they go
+// to the network unmocked. Normally the rules arrive in a few milliseconds.
+export const RULES_WAIT_MS = 1500;
 
 export const DEFAULT_GROUP_ID = 'default';
 export const DEFAULT_GROUP_NAME = 'Default';

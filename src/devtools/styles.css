@@ -1044,7 +1044,11 @@ button.pm-json-clickable {
 
 /* ── Capture: filters + export panels ─────────────────────────────────────── */
 
-.pm-btn.secondary.is-active {
+/* Filters ▾ / Export ▾ open a panel, so "on" is an outline, not a fill. Scoped
+   to these toggles: a bare .pm-btn.secondary.is-active override turned every
+   selected option button (Rule kind, Edit/Tree, Font size) purple-on-purple. */
+.pm-btn.secondary.pm-panel-toggle.is-active {
+  background: transparent;
   border-color: var(--accent);
   color: var(--accent);
 }
