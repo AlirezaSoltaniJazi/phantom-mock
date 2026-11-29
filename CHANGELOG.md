@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- While Phantom Mock is turned off, a banner at the top of every tab says so,
+  with a **Turn on** button. Before, rules just silently did nothing, which
+  looked like a bug.
+
 ### Fixed
 
 - Mock rules now match requests the page makes with a relative URL, like
