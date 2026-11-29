@@ -96,7 +96,7 @@ Source-map of every module in the project. Use this to find the right file to re
 
 ### `devtools/panel.tsx`
 
-- **Purpose**: Main DevTools React app — tab-based interface (Rules, Groups, Editor, Storage, Storage Editor, Cookies, Cookies Editor, Hit Log, Debug, Capture, Settings), manages editing state and font size
+- **Purpose**: Main DevTools React app — tab-based interface (Rules, Groups, Editor, Storage, Storage Editor, Cookies, Cookies Editor, Hit Log, Debug, Capture, Settings, Search, Guide), manages editing state and font size. The nav is rendered from `PANEL_TABS` in `src/shared/panel-tabs.ts`; Ctrl/⌘+K opens Search
 - **Entry point**: `App` component rendered into `panel.html`
 - **Calls**: `devtools/state-hook.ts`, all `devtools/components/*`, `devtools/capture/*`, `shared/use-prefs.ts`, `shared/url-parts.ts`
 - **Called by**: `panel.html`
@@ -192,6 +192,27 @@ Source-map of every module in the project. Use this to find the right file to re
 - **Calls**: `shared/import-export.ts`, `shared/prefs.ts`, `shared/types.ts`
 - **Called by**: `devtools/panel.tsx`
 
+### `devtools/components/SearchTab.tsx`
+
+- **Purpose**: Search tab — ranks every tab and feature against the query; ↑/↓ + Enter or a click navigates there
+- **Entry point**: `SearchTab` component
+- **Calls**: `shared/search.ts`
+- **Called by**: `devtools/panel.tsx`
+
+### `devtools/components/GuideTab.tsx`
+
+- **Purpose**: Guide tab — how Phantom Mock works, a quick start, every tab and feature (with Open buttons), and known limits
+- **Entry point**: `GuideTab` component
+- **Calls**: `shared/panel-tabs.ts`
+- **Called by**: `devtools/panel.tsx`
+
+### `devtools/keyboard.ts`
+
+- **Purpose**: `isSearchShortcut()` — recognises Ctrl/⌘ + K
+- **Entry point**: `isSearchShortcut`
+- **Calls**: None
+- **Called by**: `devtools/panel.tsx`
+
 ### `devtools/components/JsonBodyEditor.tsx`
 
 - **Purpose**: Syntax-highlighted JSON editor textarea for mock response bodies
@@ -281,6 +302,20 @@ Source-map of every module in the project. Use this to find the right file to re
 - **Called by**: `popup/index.html`
 
 ## Shared
+
+### `shared/panel-tabs.ts`
+
+- **Purpose**: Registry of panel tabs (`PANEL_TABS`: label, summary, guide bullets, search keywords), finer-grained `FEATURES`, and the `SETTINGS_ANCHORS` section ids. Adding a tab or feature here puts it in the nav, the Guide and Search
+- **Entry point**: `PANEL_TABS`, `FEATURES`, `SETTINGS_ANCHORS`, `findPanelTab`
+- **Calls**: None
+- **Called by**: `devtools/panel.tsx`, `devtools/components/GuideTab.tsx`, `devtools/components/Settings.tsx`, `shared/search.ts`
+
+### `shared/search.ts`
+
+- **Purpose**: Builds the search index from the registry and ranks entries (exact title > title prefix > title word > description > keyword); pure, no I/O
+- **Entry point**: `searchPanel`, `buildSearchIndex`, `scoreEntry`
+- **Calls**: `shared/panel-tabs.ts`
+- **Called by**: `devtools/components/SearchTab.tsx`
 
 ### `shared/types.ts`
 

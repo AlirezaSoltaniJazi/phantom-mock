@@ -1,4 +1,4 @@
-import { useEffect, useState, type JSX } from 'react';
+import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useAppState } from './state-hook';
 import { RulesTable } from './components/RulesTable';
@@ -11,6 +11,8 @@ import { StorageEditor } from './components/StorageEditor';
 import { CookiesTab } from './components/CookiesTab';
 import { CookiesEditor } from './components/CookiesEditor';
 import { Settings } from './components/Settings';
+import { SearchTab } from './components/SearchTab';
+import { GuideTab } from './components/GuideTab';
 import { Capture } from './capture/Capture';
 import { useCapture } from './capture/use-capture';
 import type { Group, Rule } from '@/shared/types';
@@ -18,30 +20,28 @@ import type { StorageProfile, CookieProfile } from '@/shared/types';
 import { STORAGE_KEYS } from '@/shared/constants';
 import { usePrefs, applyFontSizeVar } from '@/shared/use-prefs';
 import { newId } from '@/utils/id';
+import { PANEL_TABS } from '@/shared/panel-tabs';
+import type { PanelTabKey } from '@/shared/panel-tabs';
+import type { NavTarget } from '@/shared/search';
+import { isSearchShortcut } from './keyboard';
 import './styles.css';
-
-type Tab =
-  | 'rules'
-  | 'groups'
-  | 'editor'
-  | 'storage'
-  | 'storage-editor'
-  | 'cookies'
-  | 'cookies-editor'
-  | 'hits'
-  | 'debug'
-  | 'capture'
-  | 'settings';
 
 function App(): JSX.Element {
   const { state, error, mutate } = useAppState();
   const { prefs, setPrefs, fontSizePx } = usePrefs();
-  const [tab, setTab] = useState<Tab>('rules');
+  const [tab, setTab] = useState<PanelTabKey>('rules');
   const [editing, setEditing] = useState<Rule | null>(null);
   const [editingProfile, setEditingProfile] = useState<StorageProfile | null>(null);
   const [editingCookieProfile, setEditingCookieProfile] = useState<CookieProfile | null>(null);
   const [captureFilter, setCaptureFilter] = useState('');
   const [recording, setRecording] = useState(true);
+  // Section to scroll to once the target tab has rendered (Search / Guide).
+  // A ref, consumed by the effect below; `navSeq` is what re-runs that effect,
+  // so jumping to a section of the tab you're already on still scrolls.
+  const pendingAnchor = useRef<string | null>(null);
+  const [navSeq, setNavSeq] = useState(0);
+  // Bumped by Ctrl/⌘ + K so an already-open Search tab refocuses its box.
+  const [searchFocus, setSearchFocus] = useState(0);
   const capture = useCapture({
     hostFilter: captureFilter,
     recording,
@@ -51,6 +51,52 @@ function App(): JSX.Element {
   useEffect(() => {
     applyFontSizeVar(document.documentElement, fontSizePx);
   }, [fontSizePx]);
+
+  // Every way of opening a tab (nav, Search, Guide) goes through here, so the
+  // editor tabs always open on a fresh, empty form.
+  const openTab = useCallback((next: PanelTabKey): void => {
+    if (next === 'editor') setEditing(null);
+    if (next === 'storage-editor') setEditingProfile(null);
+    if (next === 'cookies-editor') setEditingCookieProfile(null);
+    setTab(next);
+  }, []);
+
+  const navigate = useCallback(
+    (target: NavTarget): void => {
+      pendingAnchor.current = target.anchor ?? null;
+      openTab(target.tab);
+      setNavSeq((n) => n + 1);
+    },
+    [openTab]
+  );
+
+  // Scroll to and briefly highlight the requested section after the tab renders.
+  useEffect(() => {
+    const anchor = pendingAnchor.current;
+    pendingAnchor.current = null;
+    if (!anchor) return undefined;
+    const el = document.getElementById(anchor);
+    if (!el) return undefined;
+    el.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    el.classList.add('pm-flash');
+    const timer = window.setTimeout(() => el.classList.remove('pm-flash'), 1600);
+    return () => {
+      window.clearTimeout(timer);
+      el.classList.remove('pm-flash');
+    };
+  }, [navSeq]);
+
+  // Ctrl/⌘ + K opens Search from any tab.
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent): void {
+      if (!isSearchShortcut(e)) return;
+      e.preventDefault();
+      setTab('search');
+      setSearchFocus((n) => n + 1);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Pull the persisted recording flag once on mount so the toggle reflects the
   // state devtools.ts is actually using.
@@ -94,92 +140,18 @@ function App(): JSX.Element {
   return (
     <div className="pm-app">
       <div className="pm-tabs">
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'rules' ? 'is-active' : ''}`}
-          onClick={() => setTab('rules')}
-        >
-          Rules
-        </button>
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'groups' ? 'is-active' : ''}`}
-          onClick={() => setTab('groups')}
-        >
-          Groups
-        </button>
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'editor' ? 'is-active' : ''}`}
-          onClick={() => {
-            setEditing(null);
-            setTab('editor');
-          }}
-        >
-          Editor
-        </button>
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'storage' ? 'is-active' : ''}`}
-          onClick={() => setTab('storage')}
-        >
-          Storage
-        </button>
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'storage-editor' ? 'is-active' : ''}`}
-          onClick={() => {
-            setEditingProfile(null);
-            setTab('storage-editor');
-          }}
-        >
-          Storage Editor
-        </button>
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'cookies' ? 'is-active' : ''}`}
-          onClick={() => setTab('cookies')}
-        >
-          Cookies
-        </button>
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'cookies-editor' ? 'is-active' : ''}`}
-          onClick={() => {
-            setEditingCookieProfile(null);
-            setTab('cookies-editor');
-          }}
-        >
-          Cookies Editor
-        </button>
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'hits' ? 'is-active' : ''}`}
-          onClick={() => setTab('hits')}
-        >
-          Hit Log
-        </button>
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'debug' ? 'is-active' : ''}`}
-          onClick={() => setTab('debug')}
-        >
-          Debug
-        </button>
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'capture' ? 'is-active' : ''}`}
-          onClick={() => setTab('capture')}
-        >
-          Capture
-        </button>
-        <button
-          type="button"
-          className={`pm-tab ${tab === 'settings' ? 'is-active' : ''}`}
-          onClick={() => setTab('settings')}
-        >
-          Settings
-        </button>
+        {PANEL_TABS.map((t) => (
+          <button
+            key={t.key}
+            type="button"
+            className={`pm-tab ${tab === t.key ? 'is-active' : ''}`}
+            aria-current={tab === t.key ? 'page' : undefined}
+            title={t.key === 'search' ? `${t.summary} (Ctrl/⌘ + K)` : t.summary}
+            onClick={() => openTab(t.key)}
+          >
+            {t.label}
+          </button>
+        ))}
         <div style={{ flex: 1 }} />
         <label
           className="pm-checkbox"
@@ -330,6 +302,8 @@ function App(): JSX.Element {
         {tab === 'settings' ? (
           <Settings state={state} mutate={mutate} prefs={prefs} setPrefs={setPrefs} />
         ) : null}
+        {tab === 'search' ? <SearchTab onNavigate={navigate} focusSignal={searchFocus} /> : null}
+        {tab === 'guide' ? <GuideTab onNavigate={navigate} /> : null}
       </div>
     </div>
   );

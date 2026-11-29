@@ -26,6 +26,7 @@ import {
 import { sendMessage, type StateMutation } from '@/shared/messages';
 import { MESSAGE_TYPES } from '@/shared/constants';
 import { defaultAppState } from '@/shared/default-state';
+import { SETTINGS_ANCHORS } from '@/shared/panel-tabs';
 
 interface Props {
   state: AppState;
@@ -73,7 +74,7 @@ function DangerZone({
   }
 
   return (
-    <fieldset className="pm-fieldset">
+    <fieldset className="pm-fieldset" id={SETTINGS_ANCHORS.danger}>
       <legend>Danger zone</legend>
       <div className="pm-field">
         <span style={{ color: 'var(--fg-muted)' }}>
@@ -100,7 +101,7 @@ function About(): JSX.Element {
   const name = manifest?.name ?? 'Phantom Mock';
   const version = manifest?.version ?? 'unknown';
   return (
-    <fieldset className="pm-fieldset">
+    <fieldset className="pm-fieldset" id={SETTINGS_ANCHORS.about}>
       <legend>About</legend>
       <div className="pm-field">
         <span style={{ color: 'var(--fg-muted)' }}>
@@ -119,7 +120,7 @@ function Appearance({
   setPrefs: (next: UIPreferences) => Promise<void>;
 }): JSX.Element {
   return (
-    <fieldset className="pm-fieldset">
+    <fieldset className="pm-fieldset" id={SETTINGS_ANCHORS.appearance}>
       <legend>Appearance</legend>
       <div className="pm-field">
         <label>Font size</label>
@@ -168,7 +169,7 @@ function Notifications({
   setPrefs: (next: UIPreferences) => Promise<void>;
 }): JSX.Element {
   return (
-    <fieldset className="pm-fieldset">
+    <fieldset className="pm-fieldset" id={SETTINGS_ANCHORS.notifications}>
       <legend>Notifications</legend>
       <label className="pm-checkbox">
         <input
@@ -306,7 +307,7 @@ function ExportPanel({ state }: { state: AppState }): JSX.Element {
     selectedCookieProfiles === totalCookieProfiles;
 
   return (
-    <fieldset className="pm-fieldset">
+    <fieldset className="pm-fieldset" id={SETTINGS_ANCHORS.export}>
       <legend>Export</legend>
       <div className="pm-toolbar pm-toolbar-tight">
         <button type="button" className="pm-btn secondary" onClick={toggleAll}>
@@ -534,7 +535,7 @@ function ImportPanel({
   }, [bundle, state.masterEnabled]);
 
   return (
-    <fieldset className="pm-fieldset">
+    <fieldset className="pm-fieldset" id={SETTINGS_ANCHORS.import}>
       <legend>Import</legend>
       <div className="pm-field">
         <label>Merge strategy</label>

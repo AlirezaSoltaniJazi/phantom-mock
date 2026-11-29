@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A new **Guide** tab explains how Phantom Mock works, walks through creating
+  your first rule, describes every tab and feature, and lists what can't be
+  mocked. Each entry has an Open button that takes you there.
+- A new **Search** tab finds any tab or feature, like “delay”, “regex” or
+  “export”, and jumps straight to it. Results for a setting scroll to and
+  highlight that section. Press Ctrl/⌘ + K to open Search from any tab.
+
 ## [1.1.2] - 2026-11-29
 
 ## [1.1.1] - 2026-11-29
