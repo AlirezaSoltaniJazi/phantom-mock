@@ -101,6 +101,12 @@ jobs:
         run: |
           set -euo pipefail
           version=$(node scripts/bump-version.mjs ${{ steps.params.outputs.bump }})
+          # Fail before anything is committed or pushed: a refused release must
+          # leave the branch untouched (checkout uses fetch-depth 0, so tags exist).
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "::error::Tag v$version already exists — choose a version bump (patch/minor/major) or delete the tag."
+            exit 1
+          fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Releasing v$version"
 
@@ -136,10 +142,6 @@ jobs:
           else
             git commit -m "chore: release v$version"
             git push origin "HEAD:${{ env.TARGET_BRANCH }}"
-          fi
-          if git rev-parse "refs/tags/v$version" >/dev/null 2>&1; then
-            echo "::error::Tag v$version already exists — bump the version or delete the tag."
-            exit 1
           fi
           git tag -a "v$version" -m "Release v$version"
           git push origin "v$version"
