@@ -10,8 +10,10 @@ const ENV = {
 };
 const ITEM = 'https://chromewebstore.googleapis.com/v2/publishers/pub456/items/ext123';
 
+/** The slice of a fetch Response the script reads: ok, status and text(). */
 function json(body, status = 200) {
-  return new Response(body === undefined ? '' : JSON.stringify(body), { status });
+  const text = body === undefined ? '' : JSON.stringify(body);
+  return { ok: status >= 200 && status < 300, status, text: async () => text };
 }
 
 /**
