@@ -48,6 +48,9 @@ jobs:
       # On a pull_request event github.ref is the merge ref, so resolve the real
       # branch the bump commit + tag should land on.
       TARGET_BRANCH: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.ref || github.ref_name }}
+      # Gate for the Chrome Web Store step. A step's own `env` is not visible to
+      # its `if`, so this must live at job level. Only a boolean is exposed here.
+      HAS_CWS_CONFIG: ${{ secrets.CWS_EXTENSION_ID != '' && secrets.CWS_PUBLISHER_ID != '' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -143,7 +146,7 @@ jobs:
 
       - name: GitHub Release (notes from changelog)
         if: steps.notes.outputs.notes_file != ''
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           tag_name: v${{ steps.bump.outputs.version }}
           name: v${{ steps.bump.outputs.version }}
@@ -152,7 +155,7 @@ jobs:
 
       - name: GitHub Release (generated notes fallback)
         if: steps.notes.outputs.notes_file == ''
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           tag_name: v${{ steps.bump.outputs.version }}
           name: v${{ steps.bump.outputs.version }}
@@ -160,19 +163,18 @@ jobs:
           files: release/*.zip
 
       - name: Publish to Chrome Web Store
-        if: ${{ env.CWS_EXTENSION_ID != '' }}
+        if: ${{ env.HAS_CWS_CONFIG == 'true' }}
         env:
-          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
-          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
-          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
-          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          # chrome-webstore-upload-cli v4 reads credentials from these env vars
+          # only (secret flags were removed) and requires a publisher ID.
+          EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
         run: |
           # Pinned in devDependencies (lockfile) — this step holds the store
           # credentials, so never fetch a floating version at publish time.
-          npx --no-install chrome-webstore-upload upload \
-            --source "release/phantom-mock-${{ steps.bump.outputs.version }}.zip" \
-            --extension-id "$CWS_EXTENSION_ID" \
-            --client-id "$CWS_CLIENT_ID" \
-            --client-secret "$CWS_CLIENT_SECRET" \
-            --refresh-token "$CWS_REFRESH_TOKEN" \
-            --auto-publish
+          # No command = upload, then publish (replaces v3's --auto-publish).
+          npx --no-install chrome-webstore-upload \
+            --source "release/phantom-mock-${{ steps.bump.outputs.version }}.zip"
