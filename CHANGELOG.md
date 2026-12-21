@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Updated a development tool (`minimatch`) to fix a known low-severity
+  security vulnerability (no impact on the published extension itself).
+
 ## [1.2.1] - 2026-11-29
 
 ### Added
